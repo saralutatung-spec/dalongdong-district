@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>保安宮藥籤抽籤小遊戲</title>
+<title>小老虎的藥籤尋寶記｜大龍峒保安宮</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -290,7 +290,19 @@ font-size:20px;box-shadow:var(--shadow);display:grid;place-items:center}
 html{scroll-behavior:auto}
 }
 </style>
-</head>
+<style>
+#book{margin:auto;width:min(460px,94vw);max-height:94dvh;padding:26px 18px 16px;border-radius:24px;border:4px double #b28244;background:#fff7df;color:#183f38;text-align:center;box-shadow:0 20px 50px #0004}
+#book::backdrop{background:#0a2d29bf}#leave{position:absolute;top:6px;right:10px;font-size:25px;border:none;background:none;color:#953425;cursor:pointer}
+#book h2{font: bold 25px serif;margin:16px auto}#book strong{font:bold 21px/1.7 serif;color:#9c351f;display:block;margin:12px auto}
+#book p{line-height:1.7;margin:10px auto}#book small{color:#93512b}
+#book .pick{display:block;width:100%;background:#fffefa;border:1px solid #d8b575;border-radius:12px;padding:10px;margin:8px auto;color:#173e38;cursor:pointer;font:inherit}
+#book .pick:hover{background:#ffeac3}#book .pick:disabled{opacity:.5}#book .btn{margin:5px}
+#marks{display:flex;gap:4px;justify-content:center;margin:16px auto 10px}
+#marks button{background:none;color:#8c7249;border:1px dashed;border-radius:50%;width:min(12vw,51px);aspect-ratio:1;padding:0;font:bold 14px serif}
+#marks .ink{background:#ac3523;color:#ffedbe;cursor:pointer;border:3px double;transform:rotate(-6deg)}
+#cup{width:180px;display:block;margin:auto;border:none;background:none;cursor:pointer;transform-origin:50% 90%}#cup svg{width:100%}
+#cup.shake{animation:rock .14s 4}@keyframes rock{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+</style></head>
 <body>
 <div class="wrap">
 
@@ -299,9 +311,10 @@ html{scroll-behavior:auto}
 <div>
 <span class="eyebrow"><span class="dot"></span>大龍峒保安宮・藥籤文化小遊戲</span>
 <h1>小老虎陪你<br><span class="hl">抽藥籤</span>、<span class="hl2">走大稻埕</span></h1>
-<p class="lead">保生大帝是民間信仰中的醫神，保安宮的藥籤分<b>內、外、兒、眼</b>四科。跟著古法五步驟——稟報、聖筊請示、領筒搖籤、連三聖筊、確認帖數——抽一支屬於你的養生祝福籤，抽完再接著走一趟「從大龍峒求籤到大稻埕抓藥」的一日文化路線。</p>
+<p class="lead">選一科、許個願，陪小老虎擲筊搖籤！開出祝福籤後，用籤號解開第一道謎題。集滿六枚文化章，再從大龍峒一路逛到大稻埕。</p>
 <div class="hero-cta">
 <button class="btn btn-red" id="startBtn">開始抽籤</button>
+<button class="btn btn-teal" id="quick">文化集章 0 / 6</button>
 <button class="btn btn-ghost" id="peekRouteBtn">先看一日路線</button>
 </div>
 </div>
@@ -444,7 +457,7 @@ html{scroll-behavior:auto}
 </div>
 <div class="q-wish" id="qWish"></div>
 </div>
-<div class="result-btns">
+<div style="text-align:center;margin:22px auto"><button class="btn btn-red" id="quest">解開文化謎籤</button></div><div class="result-btns">
 <button class="btn btn-teal" id="toRouteBtn">接著走一日文化路線</button>
 <button class="btn btn-ghost" id="copyQianBtn">複製我的籤</button>
 <button class="btn btn-red" id="againBtn">再抽一支</button>
@@ -453,7 +466,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<!-- ROUTE -->
+<dialog id="book" aria-label="大龍峒文化集章冊"><button id="leave" aria-label="關閉">×</button><div id="page" aria-live="polite"></div><button id="askTiger">🐯 問問小虎</button><div id="marks"></div><small>原創文化謎籤・非廟方藥方</small></dialog><!-- ROUTE -->
 <section class="route" id="route">
 <div class="route-head">
 <span class="eyebrow"><span class="dot"></span>抽完籤，出發走讀去</span>
@@ -562,6 +575,37 @@ html{scroll-behavior:auto}
 
 <button class="sound-btn" id="soundBtn" aria-label="切換音效">♪</button>
 
+<style>
+#soundBtn{left:14px;right:auto}
+#tigerBtn{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:12px;z-index:90;filter:drop-shadow(0 4px 5px #45220833);padding:0;background:transparent;border:0;cursor:pointer}
+#tigerBtn span{display:block;background:#11655b;color:white;border:2px solid #ffdfa4;border-radius:20px;padding:4px 9px;font:bold 14px system-ui;position:relative;margin-top:-10px}
+#tigerBtn svg{width:72px;display:block;margin:auto}
+@media(prefers-reduced-motion:no-preference){#tigerBtn svg{animation:tigerHop 4s infinite;transform-origin:bottom}@keyframes tigerHop{6%{transform:translateY(-5px) rotate(6deg)}12%{transform:none}}}
+#den{margin:auto max(10px,3vw) max(12px,env(safe-area-inset-bottom)) auto;background:#fff8e8;color:#174740;width:min(370px,94vw);border:2px solid #ebbf79;border-radius:24px;padding:0;box-shadow:0 12px 55px #192e3044;max-height:90dvh;font:16px/1.65 system-ui}
+#den::backdrop{background:#0e302e44}
+#den header{display:flex;align-items:center;gap:10px;background:#125b52;color:white;padding:11px 15px}
+#den header svg{width:52px}#den header small{display:block;color:#ffe4a6;font-size:12px}
+#den button,#askTiger{cursor:pointer;font:inherit;border:1px solid #ceaa70;border-radius:20px;background:white;color:#155d53;padding:5px 11px}
+#den button:hover,#askTiger:hover{background:#ffebb8}
+#den #bye{margin-left:auto;background:none;color:white;font-size:21px;padding:0 10px}
+#talk{max-height:36dvh;overflow:auto;padding:4px 14px;overflow-wrap:anywhere}
+#talk p{width:fit-content;max-width:92%;background:white;color:#22413d;padding:10px 14px;margin:10px 0;border-radius:4px 16px 16px;white-space:pre-line;text-align:left}
+#talk .me{margin-left:auto;background:#ffdfa0;border-radius:16px 4px 16px 16px}
+#tips,#den form{display:flex;gap:6px;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+#den form{padding-bottom:16px;flex-wrap:nowrap}
+#den input{min-width:0;flex:1;background:white;color:#184b42;border:1px solid #cfb888;border-radius:22px;font-size:16px;padding:9px 12px}
+#den form button{background:#a93526;color:white;border:none}
+#askTiger{font-size:14px;margin:10px auto}
+</style>
+<button id="tigerBtn" aria-haspopup="dialog"><svg viewBox="0 0 100 88" aria-hidden="true">
+<g stroke="#542c20" stroke-width="4" fill="#ffb43a"><circle cx="19" cy="22" r="15"/><circle cx="81" cy="22" r="15"/><g fill="#f78a77" stroke="none"><circle cx="19" cy="22" r="9"/><circle cx="81" cy="22" r="9"/></g><path d="M5 52C5 -3 95 -3 95 52Q95 81 50 81T5 52Z"/></g>
+<path fill="#542c20" d="M36 14h28l-4 5h-7v4h7v4h-7v4h10v4H37v-4h10v-4h-7v-4h7v-4h-7ZM7 38l15 6-16 1m1 6 14 2-13 6M93 38l-15 6 16 1m-1 6-14 2 13 6"/>
+<ellipse cx="50" cy="63" rx="23" ry="15" fill="#fff6dc"/>
+<g fill="#48251e"><ellipse cx="32" cy="47" rx="5" ry="7"/><ellipse cx="68" cy="47" rx="5" ry="7"/><path d="M43 55Q50 50 57 55Q50 67 43 55"/></g>
+<path d="M40 62q4 8 10-2 6 10 10 2" stroke="#48251e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g fill="white"><circle cx="30" cy="44" r="2"/><circle cx="66" cy="44" r="2"/></g><path stroke="#f47a58" stroke-width="6" stroke-linecap="round" d="M22 58h6m44 0h6"/>
+<g fill="#fff0ce" stroke="#542c20" stroke-width="3"><ellipse cx="25" cy="76" rx="12" ry="9"/><ellipse cx="75" cy="76" rx="12" ry="9"/></g></svg><span>問問小虎</span></button>
+<dialog id="den" aria-label="小虎導覽"><header><div><b>小虎導覽員</b><small id="badge"></small></div><button id="bye" aria-label="關閉導覽">×</button></header><div id="talk" role="log"></div><div id="tips"></div><form id="chat"><input aria-label="向小虎提問" id="query" maxlength="120" placeholder="問我「什麼是聖筊？」" autocomplete="off"><button>送出</button></form></dialog>
 <script>
 (function(){
 "use strict";
@@ -814,7 +858,7 @@ $("qBless").textContent = q.bless;
 $("qWish").innerHTML = state.wish
 ? "你的願望：「" + escapeHtml(state.wish) + "」<br>小老虎幫你把願望收進籤筒裡了。"
 : "小老虎幫你把心意收進籤筒裡了。";
-history.unshift(state.dept + "・" + q.t);
+seed=state.qianIdx;sync();history.unshift(state.dept + "・" + q.t);
 renderHistory();
 sndPop(); petals(26);
 goStep(6);
@@ -861,7 +905,7 @@ this, "已複製，分享給朋友吧");
 sndClick();
 });
 
-function resetGame(){
+function resetGame(){seed=null;sync();
 state.shakes = 0; state.sacredStreak = 0; state.qian = null; state.tie = 1;
 $("askMsg").textContent = ""; $("askBtn").style.display=""; $("askNext").style.display="none";
 setBobei($("bb1"),$("bb2"),["flat","round"]);
@@ -934,6 +978,119 @@ document.body.appendChild(p);
 (function(el){ setTimeout(function(){ el.remove();}, 5600);})(p);
 }
 }
+const data=[
+['醫神','白礁故里傳醫術','大龍峒裡護眾生','保安宮主祀哪位神明？','保生大帝','文昌帝君','開漳聖王','想想「保護生命」這四個字。','保生大帝俗名吳夲（讀作「滔」），相傳是福建白礁的名醫。人們敬奉祂為醫神，也帶著對健康的期盼來到保安宮。'],
+['藥籤','一支竹籤尋號碼','一張小紙寄平安','早年人們求藥籤，主要寄託什麼心願？','祈求病痛好轉','祈求考試順利','祈求出海豐收','留意籤名裡的「藥」。','早年醫療資源有限，有些人會依籤號找出記有藥名的籤紙。藥籤留下了民間信仰與醫療交會的歷史。今天若身體不適，請找醫師診治。'],
+['故鄉','渡海來臺建新家','宮名藏著故鄉話','「保安」相傳有保佑哪裡移民的意思？','同安','鹿港','淡水','故鄉和宮名共用一個「安」字。','「保安」常被解作「保佑同安」。來自福建泉州府同安縣的移民，把家鄉的保生大帝信仰帶到大龍峒。'],
+['街屋','廟前街屋排成列','數數店家成地名','保安宮附近哪個老地名與店屋數量有關？','四十四坎','大稻埕','艋舺','找找看，哪個名字藏著數字？','大龍峒的「四十四坎」指保安宮前一帶的街屋。「坎」在這裡是數店屋的單位。走到哈密街，可以留意一間間相連的店面。'],
+['戲臺','戲臺鑼鼓接連響','各庄輪流謝神恩','保生文化祭中，地方團體輪流請戲酬神的活動叫什麼？','家姓戲','搶孤','放水燈','早期由不同姓氏的族人分頭張羅。','家姓戲由不同姓氏或地方團體輪流出資請戲班演出，向神明致謝。廟口也是街坊看戲、相聚的地方。'],
+['剪黏','不用鮮花也有春','瓷片拼成草木身','抬頭看屋頂，哪種工藝會把彩色瓷片剪裁後拼成花鳥？','剪黏','木雕','石雕','工藝的名字就藏著剪裁和黏貼兩個動作。','剪黏師傅把彩色瓷片剪成小塊，黏在塑好的造型上。下次到保安宮，試著從地面找找屋脊上閃著光的花瓣和羽毛。']]
+
+let won=[],seed=null,clue=0
+const book=$('book'),page=$('page')
+function sync(){
+ const score=won.length+' / 6'
+ $('quick').textContent='文化集章 '+score
+ $('quest').textContent=won.length===6?'查看集章成果':(seed===null?'繼續集章':NUM[seed]+'・解開文化謎籤')+'　'+score
+ $('marks').innerHTML=data.map((d,i)=>won.includes(i)?'<button class="ink" data-i="'+i+'">'+d[0]+'</button>':'<button disabled>？</button>').join('')
+}
+function view(html){
+ page.innerHTML='<small>大龍峒文化集章冊　'+won.length+' / 6</small>'+html
+ if(!book.open)book.showModal()
+ book.scrollTop=0
+}
+function action(label,fn,cls='btn btn-teal'){
+ const b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=fn;page.append(b)
+}
+function home(){
+ if(won.length===6)return finish()
+ view('<h2>搖出一支文化謎籤</h2><button id="cup" aria-label="搖籤筒" ><svg viewBox="0 0 340 345"><defs><linearGradient id="red"><stop stop-color="#6f2018"/><stop offset=".32" stop-color="#d54a25"/><stop offset=".65" stop-color="#ac2c18"/><stop offset="1" stop-color="#661811"/></linearGradient><linearGradient id="gold"><stop stop-color="#bd742e"/><stop offset=".4" stop-color="#ffe699"/><stop offset="1" stop-color="#c48c35"/></linearGradient></defs><circle cx="170" cy="165" r="135" fill="#f5cf84"/><circle cx="170" cy="165" r="144" fill="none" stroke="#d19a48" stroke-dasharray="3 6"/><ellipse cx="170" cy="316" rx="108" ry="12" fill="#45271644"/><ellipse cx="170" cy="149" rx="86" ry="24" fill="#551d12"/><g id="sticks"></g><path fill="url(#red)" stroke="#68241a" stroke-width="3" d="M84 147Q170 185 256 147L241 300Q170 340 99 300Z"/><path fill="none" stroke="url(#gold)" stroke-width="10" d="M84 151Q170 190 256 151M99 293Q170 330 241 293"/><path stroke="#ffce71" fill="none" stroke-width="2" d="M88 166Q170 202 252 166M99 280Q170 316 241 280"/><g fill="#ffda80" text-anchor="middle"><circle cx="170" cy="238" r="49" fill="#892719" stroke="#f6cd73" stroke-width="3"/><circle cx="170" cy="238" r="44" fill="none" stroke="#f6cd73"/><text x="170" y="257" font-family="serif" font-weight="bold" font-size="54">藥</text><path d="M106 236l7 -15 6 15 -6 15ZM221 236l6 -15 7 15 -7 15Z"/></g><path fill="#ad3720" d="M38 76l4 15 12 4 -12 4 -4 15 -4 -15 -12 -4 12 -4ZM301 49l3 11 10 3 -10 3 -3 11 -3 -11 -10 -3 10 -3Z"/></svg></button><p>猜對謎題收集印章，點章重讀故事。</p>')
+ for(let i of [0,10,2,8,4,6,1,9,3,7,5]){
+let y=[54,39,69,24,51,8,35,61,21,48,57][i]
+$('sticks').innerHTML+='<g transform="translate('+(110+i*12)+' 158) rotate('+((i-5)*4)+') translate(0 '+(y-158)+')"><rect x="-9" width="18" height="'+(161-y)+'" rx="5" fill="url(#gold)" stroke="#90451e"/><rect x="-8" y="1" width="16" height="27" rx="4" fill="#b6381e"/><path stroke="#983c21" stroke-width="2" d="M-7 33H7M-7 37H7M0 48v22"/></g>'
+}
+
+ const cup=$('cup')
+ function shake(){
+ if(cup.classList.contains('shake'))return
+ cup.classList.add('shake');sndShake()
+ setTimeout(()=>{if(book.open&&cup.isConnected)quiz()},560)
+ }
+ cup.onclick=shake;action('搖筒抽籤',shake,'btn btn-red')
+}
+function quiz(){
+ if(won.length===6)return finish()
+ const pool=data.map((_,i)=>i).filter(i=>!won.includes(i))
+ const linked=seed!==null
+ const i=pool.includes(seed)?seed:pool[Math.floor(Math.random()*pool.length)]
+ clue=i
+ const d=data[i]
+ view('<p>'+(linked?state.qian.t+'・'+NUM[seed]+(i!==seed?' 已集章，換一題':''):'文化謎籤・'+NUM[i])+'</p><strong>'+d[1]+'<br>'+d[2]+'</strong><p>'+d[3]+'</p>')
+ const opts=[5,6];opts.splice(Math.floor(Math.random()*3),0,4)
+ opts.forEach(j=>action(d[j],e=>{
+ if(j!==4){e.currentTarget.disabled=true;sndRetry();$('hint').textContent='再想想！'+d[7];return}
+ won.push(i);seed=null;sync();sndSacred();story(i,false)
+ },'pick'))
+ page.insertAdjacentHTML('beforeend','<p id="hint" role="status"></p>')
+}
+function story(i,review){
+ const d=data[i]
+ view('<h2>'+(review?'故事回顧':'答對了！收下「'+d[0]+'」章')+'</h2><strong>'+d[4]+'</strong><p>'+d[8]+'</p>')
+ action(won.length===6?'查看成果':seed!==null?'回到祝福籤謎題':'再搖一支謎籤',seed!==null?quiz:home)
+}
+function finish(){
+ view('<h2>六章集齊！</h2><strong>大龍峒小小解說員</strong><p>帶小老虎去哈密街找四十四坎，抬頭找屋脊的剪黏花，再去迪化街認識漢方香料吧！</p>')
+ action('走一日文化路線',()=>{book.close();revealRoute(true)})
+ action('重玩六關',()=>{won=[];seed=null;sync();home()},'pick')
+}
+$('marks').onclick=e=>{if(e.target.dataset.i!==undefined)story(+e.target.dataset.i,true)}
+$('quick').onclick=home
+$('quest').onclick=quiz
+$('leave').onclick=()=>book.close()
+sync()
+const den=$('den'),talk=$('talk')
+den.querySelector('header').prepend($('tigerBtn').firstElementChild.cloneNode(true))
+function nextTip(){
+ if(book.open){
+ if($('hint'))return '給你一個線索！'+data[clue][7]
+ if(won.length===6)return '六章到手！點章重溫故事，或從成果頁出發逛大稻埕。'
+ return $('cup')?'點紅色籤筒，讀兩句謎詩，再挑一個答案。':'點下方按鈕繼續闖關，也可以點印章翻閱故事。'
+ }
+ const n=Number(document.querySelector('.panel.show').id.slice(-1))
+ return ['','先選一科，許個小願望，再按「雙手合十・稟報完成」。想先猜謎，也能點首頁的文化集章。',$('askNext').style.display==='none'?'點「擲筊請示」，等到一平一凸的聖筊，就能領籤筒囉！':'聖筊！快去領籤筒。',state.shakes>=5?'籤跳出來了！按下方按鈕去確認籤號。':'再搖 '+(5-state.shakes)+' 次！每次等籤筒停下來再點。',state.sacredStreak>=3?'三聖筊達成！可以選心意帖了。':'目前連續 '+state.sacredStreak+' 次聖筊。繼續擲筊，連續三次就過關。','選一到三帖祝福，按「開籤」。這裡的帖數代表心意，與用藥劑量無關。','你抽到了「'+(state.qian?.t||'祝福籤')+'」！讀完籤文，點下方紅色按鈕看看文化集章進度。'][n]
+}
+function say(s,mine=false){
+ const p=document.createElement('p');p.textContent=s;if(mine)p.className='me'
+ talk.append(p);talk.scrollTop=talk.scrollHeight
+}
+function ask(q){
+ if(!q.trim())return
+ say(q,true)
+ const rules=[
+ [/提示|下一步|怎麼玩|怎麼抽|卡住|線索/,nextTip()],
+ [/吃藥|藥方|疼|痛|生病|不舒服|治療|劑量/,'小虎只能介紹民俗喔！遊戲籤文不能拿來配藥。身體不舒服請找醫師。'],
+ [/聖筊|擲筊|筊杯|笑筊|陰筊/,'看兩枚筊杯的面！一平一凸是聖筊，兩平是笑筊，兩凸是陰筊。遊戲裡確認籤號要連續三次聖筊。'],
+ [/散步|路線|逛|迪化|大稻埕|去哪/,'從保安宮出發，去慈聖宮廟前吃點心，再到迪化街體驗漢方手作、挑伴手禮，最後看看屈臣氏大藥房。手作記得先確認預約喔！'],
+ [/集章|印章|闖關/,'你有 '+won.length+' 枚章了！每猜對一題就能蓋一枚，點章可以重讀故事。重新整理會清空進度喔。'],
+ [/四科|內科|外科|兒科|眼科/,'遊戲有內、外、兒、眼四科，分別對應身心調養、活動伸展、孩子照護和護眼。選個喜歡的主題就好！'],
+ [/醫神|保生|吳夲/,data[0][8]],[/藥籤|药签|抽籤/,data[1][8]],[/同安|保安宮|大龍峒/,data[2][8]],[/街屋|四十四|哈密/,data[3][8]],[/戲|文化祭/,data[4][8]],[/剪黏|屋頂|屋脊/,data[5][8]],
+ [/你好|嗨|小虎|哈囉/,'嗷嗚～我是小虎，最喜歡陪你猜謎、逛老街！'],
+ [/謝謝|感謝/,'不客氣，送你一個虎掌拍手！🐾']]
+ say(rules.find(([re])=>re.test(q))?.[1]||'這題我還不會耶。試試「四十四坎」、「家姓戲」、「剪黏」或「聖筊」。')
+}
+function greet(){
+ den.showModal()
+ $('badge').textContent='離線導覽・已集 '+won.length+' / 6 章'
+ say('嗷嗚～'+nextTip())
+ $('tips').replaceChildren()
+ for(const label of [book.open?'給我提示':'下一步','聖筊是什麼','保生大帝','散步路線']){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>ask(label);$('tips').append(b)
+ }
+}
+$('chat').onsubmit=e=>{e.preventDefault();ask($('query').value);$('query').value=''}
+$('bye').onclick=()=>den.close()
+$('tigerBtn').onclick=$('askTiger').onclick=greet
+den.onclick=e=>{if(e.target===den&& !den.matches(':hover'))den.close()}
 })();
 </script>
 </body>
